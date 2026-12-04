@@ -1,0 +1,11 @@
+// Publicação no Cloudflare (Workers com arquivos estáticos), igual à barbearia.
+// O site é só HTML/JS gerado por "npm run build" na pasta dist; os dados ficam no Supabase.
+{
+  "name": "bzerraaa-tattoo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // SPA: endereços como /agendar ou /admin abrem o index.html e o React decide a página
+    "not_found_handling": "single-page-application"
+  }
+}
