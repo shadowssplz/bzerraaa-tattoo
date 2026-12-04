@@ -12,9 +12,9 @@
 .hero-art { position: relative; display: grid; place-items: center; align-content: center; min-height: 460px; margin-top: -90px; }
 /* sol: círculo vermelho com a borda desfocada, como no Soka */
 .hero-sun {
-  position: absolute; width: min(48vw, 520px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, #ff2a20 0%, var(--c-red) 45%, rgba(224,34,27,.75) 62%, rgba(224,34,27,0) 72%);
-  filter: blur(2px);
+  position: absolute; width: min(52vw, 600px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #ec2219 0%, var(--c-red) 52%, rgba(224,34,27,.55) 64%, rgba(224,34,27,0) 72%);
+  filter: blur(14px);
   animation: sun 9s ease-in-out infinite alternate;
 }
 @keyframes sun { from { transform: scale(1); } to { transform: scale(1.04); } }

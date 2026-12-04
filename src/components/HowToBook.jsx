@@ -10,7 +10,7 @@ const STEPS = [
 // Faixa "Como agendar" em 3 passos
 export default function HowToBook() {
   return (
-    <section className="how wrap" aria-label="Como agendar">
+    <section id="como-agendar" className="how wrap" aria-label="Como agendar">
       <h2 className="section-title">Como agendar</h2>
       <ol className="how-list">
         {STEPS.map(([n, t, d]) => (

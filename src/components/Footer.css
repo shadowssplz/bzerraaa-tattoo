@@ -1,9 +1,23 @@
-.ftr { margin-top: 96px; background: rgba(8,8,10,.94); border-top: 1px solid var(--c-line); padding: 56px 0 24px; overflow: hidden; }
-.ftr-in { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 32px; align-items: start; position: relative; }
-.ftr-name { font: 400 1.6rem/1 var(--font-display); margin: 0 0 8px; }
-.ftr-muted, .ftr-copy { color: var(--c-muted); font-size: .88rem; margin: 0; }
-.ftr-col { display: grid; gap: 10px; font-size: .92rem; }
-.ftr-col a { text-decoration: none; opacity: .8; } .ftr-col a:hover { opacity: 1; color: var(--c-blue); }
-.ftr-thanks { font: 400 clamp(2.6rem, 6vw, 4.4rem)/1 'Mrs Saint Delafield', cursive; color: var(--c-blue); margin: 0; transform: rotate(-8deg); justify-self: end; }
-.ftr-copy { margin-top: 40px; }
-@media (max-width: 760px) { .ftr-in { grid-template-columns: 1fr 1fr; } .ftr-thanks { grid-column: 1 / -1; justify-self: center; } }
+/* Rodapé estilo Latexx: fundo de mármore bem escurecido + linha azul no fim */
+.ftr {
+  position: relative; margin-top: 96px; overflow: hidden;
+  background: linear-gradient(rgba(11,11,13,.9), rgba(11,11,13,.62)), url('/art/suminagashi.webp') center / cover, var(--c-ink);
+  border-bottom: 4px solid var(--c-blue);
+  font-size: .86rem;
+}
+.ftr-bar { border-bottom: 1px solid var(--c-line); background: rgba(11,11,13,.6); }
+.ftr-bar-in { display: flex; justify-content: space-between; align-items: center; height: 40px; font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.ftr-bar-in span { color: var(--c-blue); }
+.ftr-bar-in a { text-decoration: none; }
+.ftr-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; padding: 40px 0 10px; }
+.ftr-col { display: flex; flex-direction: column; gap: 9px; }
+.ftr-col h2 { margin: 0 0 4px; font: 700 .74rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--c-blue); }
+.ftr-col a, .ftr-col span { text-decoration: none; opacity: .88; }
+.ftr-col a:hover { opacity: 1; color: var(--c-blue); }
+.ftr-cta { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; padding: 44px 20px; }
+.ftr-cta-k { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; }
+.ftr-cta-box { background: var(--c-bone); color: var(--c-black); padding: 10px 16px; border-radius: 2px; }
+.ftr-cta-btn { background: var(--c-blue); color: #fff; padding: 10px 18px; border-radius: 2px; font-weight: 700; text-transform: uppercase; text-decoration: none; font-size: .8rem; }
+.ftr-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 0 26px; color: var(--c-muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.ftr-bottom a { text-decoration: none; }
+@media (max-width: 860px) { .ftr-cols { grid-template-columns: 1fr 1fr; } }
