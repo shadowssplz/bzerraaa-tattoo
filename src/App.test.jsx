@@ -9,6 +9,8 @@ vi.mock('./lib/api', () => ({
   listPortfolio: vi.fn().mockResolvedValue([]),
   listStickers: vi.fn().mockResolvedValue([]),
   publicUrl: (p) => p,
+  getMyRole: vi.fn().mockResolvedValue(null),
+  onAuthChange: vi.fn(() => () => {}),
 }))
 
 // Toda rota mostra o header com o nome do Lucas

@@ -103,3 +103,9 @@ export async function getMyRole() {
   const { data } = await supabase.from('profiles').select('role').eq('id', user.id).single()
   return data?.role ?? 'cliente'
 }
+
+/** Avisa quando a pessoa entra ou sai. Devolve a função para parar de ouvir. */
+export function onAuthChange(cb) {
+  const { data } = supabase.auth.onAuthStateChange(() => cb())
+  return () => data.subscription.unsubscribe()
+}
