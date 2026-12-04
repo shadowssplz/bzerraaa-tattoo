@@ -1,0 +1,4 @@
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(5,5,7,.94); display: grid; place-items: center; padding: 40px 16px; }
+.lb img { max-height: 82vh; max-width: min(1100px, 100%); object-fit: contain; border-radius: 8px; }
+.lb-x { position: absolute; top: 14px; right: 18px; background: none; border: 0; font-size: 2.4rem; line-height: 1; cursor: pointer; }
+.lb-cap { color: var(--c-muted); margin: 14px 0 0; }

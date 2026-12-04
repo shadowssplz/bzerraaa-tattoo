@@ -7,12 +7,15 @@ import Stickers from './pages/Stickers'
 import Agendar from './pages/Agendar'
 import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
+import { SettingsProvider, useSettings } from './hooks/useSettings'
+import { CartProvider } from './hooks/useCart'
 
-// Casca do site: header + rotas + rodapé
-export default function App() {
+// Header e rodapé leem Instagram/WhatsApp/cidade dos Ajustes
+function Shell() {
+  const s = useSettings()
   return (
     <>
-      <Header />
+      <Header instagram={s.instagram} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/portfolio" element={<Portfolio />} />
@@ -21,7 +24,18 @@ export default function App() {
         <Route path="/admin/*" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <Footer />
+      <Footer instagram={s.instagram} whatsapp={s.whatsapp} cidade={s.cidade} />
     </>
+  )
+}
+
+// Casca do site: ajustes + carrinho disponíveis em todas as páginas
+export default function App() {
+  return (
+    <SettingsProvider>
+      <CartProvider>
+        <Shell />
+      </CartProvider>
+    </SettingsProvider>
   )
 }

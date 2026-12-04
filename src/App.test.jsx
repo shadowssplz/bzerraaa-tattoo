@@ -1,6 +1,15 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
+import { vi } from 'vitest'
 import App from './App'
+
+// O teste da casca não fala com o banco
+vi.mock('./lib/api', () => ({
+  getSettings: vi.fn().mockResolvedValue({}),
+  listPortfolio: vi.fn().mockResolvedValue([]),
+  listStickers: vi.fn().mockResolvedValue([]),
+  publicUrl: (p) => p,
+}))
 
 // Toda rota mostra o header com o nome do Lucas
 describe('App', () => {
