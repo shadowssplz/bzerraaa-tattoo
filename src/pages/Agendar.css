@@ -1,0 +1,21 @@
+.agd { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; padding: 60px 0 20px; align-items: start; }
+.agd-intro p { color: var(--c-muted); }
+.agd-intro strong { color: var(--c-bone); }
+.agd-wait { border-left: 3px solid var(--c-red); padding-left: 12px; }
+.agd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.agd-thumbs { display: flex; gap: 10px; margin-top: 8px; }
+.agd-thumbs figure { position: relative; margin: 0; width: 84px; height: 84px; border-radius: 8px; overflow: hidden; border: 1px solid var(--c-line); }
+.agd-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.agd-thumbs button { position: absolute; top: 2px; right: 2px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(11,11,13,.8); cursor: pointer; }
+.agd-send { width: 100%; margin-top: 6px; }
+.agd-note { text-align: center; color: var(--c-muted); font-size: .8rem; }
+.agd-done { grid-template-columns: 1fr; justify-items: center; }
+.agd-done-card { max-width: 560px; text-align: center; padding: 36px 28px; }
+.agd-choices { display: grid; gap: 12px; margin: 22px 0 10px; }
+.agd-hint { color: var(--c-muted); font-size: .9rem; }
+.agd-msg { text-align: left; margin: 14px 0; color: var(--c-muted); }
+.agd-msg pre { white-space: pre-wrap; font: inherit; background: var(--c-black); padding: 12px; border-radius: 8px; }
+.agd-back { color: var(--c-blue); }
+@media (max-width: 860px) { .agd { grid-template-columns: 1fr; gap: 20px; padding-top: 36px; } .agd-grid { grid-template-columns: 1fr; } }
+.agd-pick { justify-self: start; cursor: pointer; }
+.agd-pick.is-off { opacity: .5; pointer-events: none; }
