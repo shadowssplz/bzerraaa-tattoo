@@ -1,0 +1,12 @@
+.pf { padding: 56px 0 20px; }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 26px; }
+.pf-tags button { background: rgba(20,20,24,.8); border: 1px solid var(--c-line); border-radius: 999px; padding: 7px 16px; cursor: pointer; text-transform: capitalize; }
+.pf-tags button[aria-pressed="true"] { background: var(--c-blue); border-color: var(--c-blue); }
+/* colunas tipo "masonry" sem JavaScript */
+.pf-grid { list-style: none; padding: 0; margin: 0; columns: 3 280px; column-gap: 14px; }
+.pf-grid li { break-inside: avoid; margin-bottom: 14px; }
+.pf-grid button { display: block; width: 100%; padding: 0; border: 1px solid var(--c-line); border-radius: 6px; overflow: hidden; background: var(--c-ink); cursor: zoom-in; }
+.pf-grid img { width: 100%; transition: transform .4s ease; }
+.pf-grid button:hover img { transform: scale(1.03); }
+.pf-grid p { margin: 6px 2px 0; color: var(--c-muted); font-size: .88rem; }
+.pf-cta { text-align: center; margin-top: 40px; color: var(--c-muted); }
