@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { useCart } from '../hooks/useCart'
 import './Header.css'
 
 // Header fixo: nome na fonte psicodélica + menu (vira gaveta no celular)
 export default function Header({ instagram = 'bzrraa_' }) {
   const [open, setOpen] = useState(false)
+  const cart = useCart()
   const close = () => setOpen(false)
   return (
     <header className="hdr" role="banner">
@@ -19,6 +21,12 @@ export default function Header({ instagram = 'bzrraa_' }) {
           <NavLink to="/agendar" onClick={close}>Agendar</NavLink>
           <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noreferrer">Instagram</a>
         </nav>
+        {/* carrinho aparece quando tem item */}
+        {cart.count > 0 && (
+          <button className="hdr-cart" onClick={() => cart.setOpen(true)} aria-label={`Carrinho com ${cart.count} itens`}>
+            🛒 <span>{cart.count}</span>
+          </button>
+        )}
       </div>
     </header>
   )

@@ -1,0 +1,28 @@
+.drw-back { position: fixed; inset: 0; z-index: 90; background: rgba(5,5,7,.6); backdrop-filter: blur(2px); display: flex; justify-content: flex-end; }
+.drw { width: min(440px, 100%); height: 100%; overflow-y: auto; background: var(--c-black); border-left: 1px solid var(--c-line); padding: 20px 22px 32px; animation: slide .25s ease; }
+@keyframes slide { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+.drw-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.drw-head h2 { font: 800 1.2rem/1 var(--font-heading); text-transform: uppercase; margin: 0; }
+.drw-head button { background: none; border: 0; font-size: 2rem; cursor: pointer; line-height: 1; }
+.drw-empty { color: var(--c-muted); }
+.drw-list { list-style: none; padding: 0; margin: 0; }
+.drw-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--c-line); }
+.drw-qty { display: inline-flex; align-items: center; gap: 8px; }
+.drw-qty button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--c-line); background: none; cursor: pointer; }
+.drw-sub { min-width: 80px; text-align: right; font-weight: 600; }
+.drw-total { display: flex; justify-content: space-between; padding: 16px 0; font-size: 1.1rem; }
+.drw-total strong { color: var(--c-blue); font-family: var(--font-heading); }
+.drw-go { width: 100%; margin-top: 8px; }
+.drw-form { margin-top: 8px; }
+.drw-ent { border: 1px solid var(--c-line); border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; display: grid; gap: 8px; }
+.drw-ent legend { font-size: .9rem; font-weight: 600; padding: 0 4px; }
+.drw-note { color: var(--c-muted); font-size: .8rem; text-align: center; }
+/* tela do Pix */
+.pix { display: grid; gap: 10px; text-align: center; }
+.pix-title { font: 800 1.4rem/1 var(--font-heading); margin: 0; }
+.pix-total { font: 800 2rem/1 var(--font-heading); color: var(--c-blue); margin: 4px 0 8px; }
+.pix-step { margin: 10px 0 0; font-weight: 600; }
+.pix-qr { width: 220px; margin: 0 auto; border-radius: 10px; overflow: hidden; }
+.pix textarea { font-size: .75rem; word-break: break-all; }
+.pix-actions { display: grid; gap: 10px; }
+.pix-close { background: none; border: 0; color: var(--c-muted); text-decoration: underline; cursor: pointer; margin-top: 6px; }

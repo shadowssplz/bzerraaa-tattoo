@@ -9,6 +9,7 @@ import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 import { SettingsProvider, useSettings } from './hooks/useSettings'
 import { CartProvider } from './hooks/useCart'
+import CartDrawer from './components/CartDrawer'
 
 // Header e rodapé leem Instagram/WhatsApp/cidade dos Ajustes
 function Shell() {
@@ -24,6 +25,7 @@ function Shell() {
         <Route path="/admin/*" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <CartDrawer />
       <Footer instagram={s.instagram} whatsapp={s.whatsapp} cidade={s.cidade} />
     </>
   )
