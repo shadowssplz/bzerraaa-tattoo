@@ -1,0 +1,56 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--c-black); color: var(--c-bone);
+  font: 400 16px/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* Fundo suminagashi da página inteira: 70% de transparência = 30% visível, fixo */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1;
+  background: url('/art/suminagashi.webp') center / cover no-repeat;
+  opacity: .30;
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 3px; }
+
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Botões */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: .85em 1.5em; border-radius: 999px; border: 1px solid transparent;
+  font-weight: 600; letter-spacing: .02em; text-decoration: none; cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-red { background: var(--c-red); color: #fff; }
+.btn-blue { background: var(--c-blue); color: #fff; }
+.btn-ghost { border-color: var(--c-line); background: rgba(11,11,13,.55); }
+
+.section-title {
+  font: 700 clamp(1.6rem, 3.4vw, 2.6rem)/1.05 var(--font-heading);
+  letter-spacing: -.01em; margin: 0 0 .4em; text-transform: uppercase;
+}
+.eyebrow { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--c-blue); font-weight: 700; }
+
+/* Formulários */
+.field { display: grid; gap: 6px; margin-bottom: 16px; }
+.field label { font-size: .9rem; font-weight: 600; }
+.field input, .field textarea, .field select {
+  background: rgba(20,20,24,.85); border: 1px solid var(--c-line); border-radius: 10px;
+  padding: 12px 14px; width: 100%;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.error { color: #ff6b63; font-size: .9rem; }
+.card { background: rgba(20,20,24,.82); border: 1px solid var(--c-line); border-radius: var(--radius); padding: 20px; backdrop-filter: blur(6px); }
+main { min-height: 70vh; }

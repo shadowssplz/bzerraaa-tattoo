@@ -1,0 +1,9 @@
+.ftr { margin-top: 96px; background: rgba(8,8,10,.94); border-top: 1px solid var(--c-line); padding: 56px 0 24px; overflow: hidden; }
+.ftr-in { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 32px; align-items: start; position: relative; }
+.ftr-name { font: 400 1.6rem/1 var(--font-display); margin: 0 0 8px; }
+.ftr-muted, .ftr-copy { color: var(--c-muted); font-size: .88rem; margin: 0; }
+.ftr-col { display: grid; gap: 10px; font-size: .92rem; }
+.ftr-col a { text-decoration: none; opacity: .8; } .ftr-col a:hover { opacity: 1; color: var(--c-blue); }
+.ftr-thanks { font: 400 clamp(2.6rem, 6vw, 4.4rem)/1 'Mrs Saint Delafield', cursive; color: var(--c-blue); margin: 0; transform: rotate(-8deg); justify-self: end; }
+.ftr-copy { margin-top: 40px; }
+@media (max-width: 760px) { .ftr-in { grid-template-columns: 1fr 1fr; } .ftr-thanks { grid-column: 1 / -1; justify-self: center; } }

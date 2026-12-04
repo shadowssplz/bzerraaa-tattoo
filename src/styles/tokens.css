@@ -1,0 +1,18 @@
+/* ===== Identidade visual do Bzerraaa =====
+   Para trocar a fonte do título (quando o Lucas mandar a original), mude só --font-display. */
+:root {
+  --c-black: #0B0B0D;     /* fundo */
+  --c-ink: #141418;       /* cartões sobre o fundo */
+  --c-bone: #F2F0EB;      /* texto */
+  --c-muted: #A7A4A0;     /* texto secundário */
+  --c-blue: #3A5BFF;      /* ação / destaque (referência Latexx) */
+  --c-red: #E0221B;       /* o sol e detalhes (referência Soka) */
+  --c-line: rgba(242, 240, 235, .14);
+
+  --font-display: 'Bagel Fat One', 'Gluten', cursive;   /* nome "Lucas Bezerra" (provisória) */
+  --font-heading: 'Unbounded', 'Archivo', sans-serif;  /* títulos de seção, estilo Soka */
+  --font-body: 'Archivo', system-ui, sans-serif;       /* texto corrido */
+
+  --radius: 14px;
+  --wrap: 1180px;
+}
