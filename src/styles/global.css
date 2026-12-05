@@ -1,10 +1,11 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: dark; }
+html { color-scheme: light; }
+.on-dark { color-scheme: dark; }
 body {
   margin: 0; min-height: 100vh;
-  background: var(--c-black); color: var(--c-bone);
+  background: var(--bg); color: var(--fg);
   font: 400 16px/1.55 var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
@@ -12,7 +13,7 @@ body {
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1;
   background: url('/art/suminagashi.webp') center / cover no-repeat;
-  opacity: .30;
+  opacity: var(--marble-opacity);
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
@@ -35,7 +36,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 .btn-red { background: var(--c-red); color: #fff; }
 .btn-blue { background: var(--c-blue); color: #fff; }
-.btn-ghost { border-color: var(--c-line); background: rgba(11,11,13,.55); }
+.btn-ghost { border-color: var(--line); background: var(--surface); color: var(--fg); }
 
 .section-title {
   font: 700 clamp(1.6rem, 3.4vw, 2.6rem)/1.05 var(--font-heading);
@@ -47,10 +48,15 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .field { display: grid; gap: 6px; margin-bottom: 16px; }
 .field label { font-size: .9rem; font-weight: 600; }
 .field input, .field textarea, .field select {
-  background: rgba(20,20,24,.85); border: 1px solid var(--c-line); border-radius: 10px;
-  padding: 12px 14px; width: 100%;
+  background: var(--field); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; width: 100%; color: var(--fg);
 }
 .field textarea { min-height: 110px; resize: vertical; }
-.error { color: #ff6b63; font-size: .9rem; }
-.card { background: rgba(20,20,24,.82); border: 1px solid var(--c-line); border-radius: var(--radius); padding: 20px; backdrop-filter: blur(6px); }
+.error { color: #c8231b; font-size: .9rem; }
+.on-dark .error { color: #ff6b63; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(11,11,13,.08); }
 main { min-height: 70vh; }
+
+/* Painel de vidro claro atrás de textos que ficam sobre o mármore */
+.glass { background: var(--surface); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: 0 10px 30px rgba(11,11,13,.08); }
+.glass > :last-child { margin-bottom: 0; }

@@ -9,7 +9,7 @@ export default function Header({ instagram = 'bzrraa_' }) {
   const cart = useCart()
   const close = () => setOpen(false)
   return (
-    <header className="hdr" role="banner">
+    <header className="hdr on-dark" role="banner">
       <div className="wrap hdr-in">
         <Link to="/" className="hdr-logo" onClick={close}>Lucas Bezerra</Link>
         <button className="hdr-burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>

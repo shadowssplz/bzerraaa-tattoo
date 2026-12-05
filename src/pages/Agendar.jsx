@@ -89,7 +89,7 @@ export default function Agendar() {
 
   return (
     <main className="wrap agd">
-      <div className="agd-intro">
+      <div className="agd-intro glass">
         <p className="eyebrow">Agendamento</p>
         <h1 className="section-title">Bora tatuar?</h1>
         <p>Manda tua ideia aqui. Depois tu escolhe se quer continuar no <strong>WhatsApp</strong> ou no <strong>Direct</strong> pra eu fazer o orçamento e marcar a data.</p>

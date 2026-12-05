@@ -18,7 +18,7 @@ export default function Stickers() {
   const list = tipo ? all.filter((s) => s.tipo === tipo) : all
   return (
     <main className="wrap stk">
-      <div className="stk-head">
+      <div className="stk-head glass">
         <p className="eyebrow">Loja</p>
         <h1 className="section-title">Stickers</h1>
         <p className="stk-sub">Cartelas e stickers individuais com os flashes do Bzerraaa. Pagamento por Pix; retirada ou entrega combinada na conversa.</p>

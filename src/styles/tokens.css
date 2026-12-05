@@ -13,6 +13,25 @@
   --font-heading: 'Unbounded', 'Archivo', sans-serif;  /* títulos de seção, estilo Soka */
   --font-body: 'Archivo', system-ui, sans-serif;       /* texto corrido */
 
+  /* ===== Tema (claro por padrão; .on-dark para topo, rodapé, painel e telas cheias) ===== */
+  --bg: #F2F0EB;                        /* branco-osso do fundo */
+  --fg: #0B0B0D;                        /* texto principal */
+  --fg-muted: #55514C;                  /* texto secundário */
+  --line: rgba(11, 11, 13, .14);        /* bordas finas */
+  --surface: rgba(255, 255, 255, .74);  /* cartões sobre o mármore */
+  --field: rgba(255, 255, 255, .92);    /* campos de formulário */
+  --marble-opacity: .30;                /* transparência 70% do suminagashi */
+
   --radius: 14px;
   --wrap: 1180px;
+}
+
+/* Áreas escuras: mesmas variáveis, valores invertidos */
+.on-dark {
+  --fg: #F2F0EB;
+  --fg-muted: #A7A4A0;
+  --line: rgba(242, 240, 235, .14);
+  --surface: rgba(20, 20, 24, .88);
+  --field: rgba(20, 20, 24, .88);
+  color: var(--fg);
 }

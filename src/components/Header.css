@@ -1,4 +1,4 @@
-.hdr { position: sticky; top: 0; z-index: 50; background: linear-gradient(rgba(11,11,13,.92), rgba(11,11,13,.6)); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-line); }
+.hdr { position: sticky; top: 0; z-index: 50; background: #0B0B0D; border-bottom: 1px solid var(--line); }
 .hdr-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .hdr-logo { font: 400 clamp(1.4rem, 3vw, 1.9rem)/1 var(--font-display); text-decoration: none; letter-spacing: .01em; }
 .hdr-nav { display: flex; gap: 28px; font-size: .92rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
@@ -8,9 +8,9 @@
 .hdr-burger span:not(.sr-only) { display: block; width: 24px; height: 2px; background: var(--c-bone); margin: 5px 0; }
 @media (max-width: 760px) {
   .hdr-burger { display: block; }
-  .hdr-nav { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--c-black); border-bottom: 1px solid var(--c-line); display: none; }
+  .hdr-nav { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--c-black); border-bottom: 1px solid var(--line); display: none; }
   .hdr-nav.is-open { display: flex; }
-  .hdr-nav a { padding: 16px 20px; border-top: 1px solid var(--c-line); }
+  .hdr-nav a { padding: 16px 20px; border-top: 1px solid var(--line); }
 }
 .hdr-cart { margin-left: 18px; background: var(--c-red); border: 0; color: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 700; }
 @media (max-width: 760px) { .hdr-cart { margin-left: auto; margin-right: 8px; } }

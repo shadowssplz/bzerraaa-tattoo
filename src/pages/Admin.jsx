@@ -32,7 +32,7 @@ export default function Admin() {
   )
   const Current = TABS.find(([k]) => k === tab)[2]
   return (
-    <main className="adm">
+    <main className="adm on-dark">
       <aside className="adm-side">
         <p className="adm-brand">Painel</p>
         <div role="tablist" aria-label="Seções do painel" className="adm-tabs">

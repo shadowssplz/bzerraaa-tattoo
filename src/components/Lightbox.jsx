@@ -11,7 +11,7 @@ export default function Lightbox({ src, alt, onClose }) {
   }, [src, onClose])
   if (!src) return null
   return (
-    <div className="lb" role="dialog" aria-modal="true" aria-label={alt || 'Foto'} onClick={onClose}>
+    <div className="lb on-dark" role="dialog" aria-modal="true" aria-label={alt || 'Foto'} onClick={onClose}>
       <button className="lb-x" onClick={onClose} aria-label="Fechar">×</button>
       <img src={src} alt={alt} onClick={(e) => e.stopPropagation()} />
       {alt && <p className="lb-cap">{alt}</p>}

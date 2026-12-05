@@ -1,7 +1,7 @@
 .how { padding: 40px 0 20px; text-align: center; }
 .how-list { list-style: none; padding: 0; margin: 28px 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: left; }
-.how-list li { background: rgba(20,20,24,.8); border: 1px solid var(--c-line); border-radius: var(--radius); padding: 22px; }
+.how-list li { box-shadow: 0 10px 30px rgba(11,11,13,.08); backdrop-filter: blur(8px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .how-n { font: 800 2rem/1 var(--font-heading); color: var(--c-red); }
 .how-list h3 { margin: 12px 0 6px; font-size: 1.1rem; }
-.how-list p { margin: 0; color: var(--c-muted); font-size: .95rem; }
+.how-list p { margin: 0; color: var(--fg-muted); font-size: .95rem; }
 @media (max-width: 760px) { .how-list { grid-template-columns: 1fr; } }

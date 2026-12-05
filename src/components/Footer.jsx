@@ -10,7 +10,7 @@ export default function Footer({ instagram = 'bzrraa_', whatsapp = '', cidade = 
     ['Agendamento', [['Pedir orçamento', '/agendar'], ['Como funciona', '/#como-agendar']]],
   ]
   return (
-    <footer className="ftr">
+    <footer className="ftr on-dark">
       <div className="ftr-bar">
         <div className="wrap ftr-bar-in">
           <span>Navegação rápida / mapa do site</span>

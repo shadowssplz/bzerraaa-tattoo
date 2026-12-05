@@ -16,8 +16,10 @@ export default function Portfolio() {
   const list = tag ? items.filter((i) => (i.tags || []).includes(tag)) : items
   return (
     <main className="wrap pf">
-      <p className="eyebrow">Portfólio</p>
-      <h1 className="section-title">Trabalhos</h1>
+      <div className="glass pf-head">
+        <p className="eyebrow">Portfólio</p>
+        <h1 className="section-title">Trabalhos</h1>
+      </div>
       {tags.length > 0 && (
         <div className="pf-tags">
           <button aria-pressed={!tag} onClick={() => setTag('')}>Todos</button>
