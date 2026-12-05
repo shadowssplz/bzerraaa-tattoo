@@ -1,4 +1,4 @@
-.mosaic-sec { position: relative; z-index: 0; padding: 110px 0 80px; }
+.mosaic-sec { position: relative; z-index: 0; padding: 120px 0 80px; }
 @media (max-width: 900px) { .mosaic-sec { padding-top: 70px; } }
 .mosaic-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
 .mosaic-head .eyebrow { font: 800 clamp(1.3rem, 2.6vw, 2rem)/1 var(--font-heading); letter-spacing: .22em; margin: 0; }
