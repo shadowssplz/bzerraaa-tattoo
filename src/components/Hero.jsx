@@ -26,7 +26,7 @@ export default function Hero({ settings }) {
         </div>
       </div>
       {/* crisântemo do flash do Lucas, deitado e virado para a esquerda */}
-      <img className="hero-flower" src="/art/crisantemo.png" alt="" aria-hidden="true" />
+      <img className="hero-flower" src="/art/crisantemo-hero.png" alt="" aria-hidden="true" />
     </section>
   )
 }
