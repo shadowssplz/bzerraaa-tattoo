@@ -9,6 +9,8 @@ vi.mock('../lib/api', () => ({
   listPortfolio: vi.fn(),
   listStickers: vi.fn(),
   publicUrl: (p) => (p.startsWith('/') ? p : `https://cdn/${p}`),
+  listDepoimentos: vi.fn().mockResolvedValue([]),
+  createDepoimento: vi.fn(),
 }))
 
 const settings = { nome_artistico: 'Lucas Bezerra', cidade: 'Fortaleza-CE', instagram: 'bzrraa_', agenda_aberta: true, hero_texto: 'Tattoo autoral' }

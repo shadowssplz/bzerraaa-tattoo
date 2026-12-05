@@ -109,3 +109,16 @@ export function onAuthChange(cb) {
   const { data } = supabase.auth.onAuthStateChange(() => cb())
   return () => data.subscription.unsubscribe()
 }
+
+// ---------- Feedbacks ----------
+/** Feedbacks aprovados (o banco só devolve os publicados para o público) */
+export async function listDepoimentos({ limit = 12 } = {}) {
+  return ok(await supabase.from('depoimentos').select('id,nome,instagram,texto,nota,foto_path,created_at')
+    .eq('publicado', true).order('created_at', { ascending: false }).limit(limit))
+}
+
+/** Cliente envia um feedback: entra como pendente até o Lucas aprovar */
+export async function createDepoimento({ nome, instagram, texto, nota }) {
+  const id = ok(await supabase.rpc('create_depoimento', { p: { nome, instagram, texto, nota } }))
+  return { id }
+}

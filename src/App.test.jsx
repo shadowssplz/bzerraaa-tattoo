@@ -10,6 +10,8 @@ vi.mock('./lib/api', () => ({
   listStickers: vi.fn().mockResolvedValue([]),
   publicUrl: (p) => p,
   getMyRole: vi.fn().mockResolvedValue(null),
+  listDepoimentos: vi.fn().mockResolvedValue([]),
+  createDepoimento: vi.fn(),
   onAuthChange: vi.fn(() => () => {}),
 }))
 

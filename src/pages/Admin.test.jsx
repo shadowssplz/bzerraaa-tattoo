@@ -52,6 +52,15 @@ describe('Admin', () => {
     await waitFor(() => expect(api.adminUpsert).toHaveBeenCalledWith('booking_requests', { id: 5, status: 'orçado' }))
   })
 
+  it('aprova um feedback na aba Feedbacks', async () => {
+    api.getMyRole.mockResolvedValue('admin')
+    api.adminList.mockImplementation(async (t) => (t === 'depoimentos' ? [{ id: 9, nome: 'Ana', instagram: '', texto: 'Muito bom o trabalho!', nota: 5, publicado: false, origem: 'site', created_at: '2026-12-05' }] : []))
+    renderAdmin()
+    fireEvent.click(await screen.findByRole('tab', { name: /Feedbacks/ }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Aprovar' }))
+    await waitFor(() => expect(api.adminUpsert).toHaveBeenCalledWith('depoimentos', { id: 9, publicado: true }))
+  })
+
   it('sobe uma foto no portfólio: reduz e envia para a pasta portfolio', async () => {
     api.getMyRole.mockResolvedValue('admin')
     renderAdmin()

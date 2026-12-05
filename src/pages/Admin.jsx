@@ -7,6 +7,7 @@ import Orders from '../admin/Orders'
 import PortfolioAdmin from '../admin/PortfolioAdmin'
 import StickersAdmin from '../admin/StickersAdmin'
 import SettingsAdmin from '../admin/SettingsAdmin'
+import FeedbacksAdmin from '../admin/FeedbacksAdmin'
 import '../admin/admin.css'
 
 const TABS = [
@@ -14,6 +15,7 @@ const TABS = [
   ['pedidos', 'Pedidos', Orders],
   ['portfolio', 'Portfólio', PortfolioAdmin],
   ['stickers', 'Stickers', StickersAdmin],
+  ['feedbacks', 'Feedbacks', FeedbacksAdmin],
   ['ajustes', 'Ajustes', SettingsAdmin],
 ]
 

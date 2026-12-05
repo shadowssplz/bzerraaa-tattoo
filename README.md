@@ -12,11 +12,11 @@ Portfólio, pedido de agendamento (WhatsApp ou Direct) e loja de stickers com Pi
 
 | Página | O que tem |
 |---|---|
-| `/` | Hero com sol vermelho e crisântemo, mosaico dos 7 trabalhos mais recentes, sticker em destaque, "Como agendar" |
+| `/` | Hero com sol vermelho e crisântemo, mosaico dos 7 trabalhos mais recentes, "Quem sou eu", sticker em destaque, "Como agendar", Feedbacks |
 | `/portfolio` | Todas as fotos, filtro por tag, foto em tela cheia |
 | `/stickers` | Catálogo (cartelas e unidades), carrinho, Pix copia-e-cola com QR Code, comprovante pelo WhatsApp |
 | `/agendar` | Formulário com até 3 fotos de referência; depois o cliente escolhe WhatsApp ou Direct |
-| `/admin` | Painel do Lucas: agendamentos, pedidos, portfólio (os 7 quadrados da home), stickers e ajustes |
+| `/admin` | Painel do Lucas: agendamentos, pedidos, portfólio (os 7 quadrados da home), stickers, feedbacks (aprovar) e ajustes (inclui o "Quem sou eu") |
 
 Segurança: o visitante só **lê** ajustes, portfólio publicado e stickers. Pedidos entram por funções do banco
 (`create_booking`, `create_order`) que validam os campos e **recalculam o preço** — ninguém consegue mudar o valor pelo navegador.

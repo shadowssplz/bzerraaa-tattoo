@@ -7,6 +7,11 @@ export const DEFAULT_SETTINGS = {
   nome_artistico: 'Lucas Bezerra', cidade: 'Fortaleza-CE', instagram: 'bzrraa_', whatsapp: '',
   pix_chave: '', pix_nome: '', pix_cidade: 'Fortaleza', agenda_aberta: true, bio: '',
   hero_texto: 'Tatuagem autoral em preto, cinza e vermelho.',
+  // "Quem sou eu" (vem da bio do Instagram; o Lucas edita em Ajustes)
+  sobre_titulo: 'Quem sou eu',
+  sobre_texto: 'Sou o Lucas Bezerra, o Bzerraaa. Tatuo em Fortaleza no traço blackwork, com muita referência de anime e cultura geek. Nos stories tu acompanha os flashes disponíveis, a pokédex e os meus estudos — e aqui no site dá pra pedir orçamento e garantir o teu.',
+  sobre_foto: '', estilos: ['Blackwork', 'Anime', 'Geek', 'Linework'],
+  endereco: 'Rua Doutor Gilberto Studart, 728 — Fortaleza-CE', preco_flash: 'Flashes a partir de R$ 150',
 }
 
 const Ctx = createContext(null)

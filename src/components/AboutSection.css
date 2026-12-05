@@ -1,0 +1,24 @@
+.about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; padding: 70px 0 90px; }
+.about-pic { position: relative; display: grid; place-items: center; min-height: 420px; }
+/* sol vermelho desfocado atrás da foto, como no hero */
+.about-sun { position: absolute; width: min(36vw, 440px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #ec2219 0%, var(--c-red) 52%, rgba(224,34,27,.55) 64%, rgba(224,34,27,0) 72%); filter: blur(12px); }
+.about-pic img { position: relative; z-index: 1; }
+.about-pic img.is-photo { width: min(30vw, 360px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 24px 50px rgba(11,11,13,.3); transform: rotate(-3deg); }
+.about-pic img.is-art { width: min(30vw, 380px); filter: drop-shadow(0 22px 26px rgba(11,11,13,.35)); transform: rotate(-6deg); }
+.about-copy { padding: 30px 32px; }
+.about-text { font-size: 1.08rem; line-height: 1.7; margin: 0 0 18px; }
+.about-tags { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.about-tags li { background: var(--fg); color: var(--bg); border-radius: 999px; padding: 6px 14px; font: 700 .78rem/1 var(--font-heading); text-transform: uppercase; letter-spacing: .08em; }
+.about-info { display: grid; gap: 8px; margin: 0 0 22px; }
+.about-info div { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: baseline; }
+.about-info dt { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--c-blue); font-weight: 700; }
+.about-info dd { margin: 0; }
+.about-info a { text-decoration: none; border-bottom: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .about { grid-template-columns: 1fr; gap: 10px; padding: 40px 0 60px; }
+  .about-pic { min-height: 300px; }
+  .about-sun { width: 72vw; }
+  .about-pic img.is-photo { width: 62vw; } .about-pic img.is-art { width: 66vw; }
+  .about-copy { padding: 24px 20px; }
+}
