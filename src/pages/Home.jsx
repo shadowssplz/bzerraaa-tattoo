@@ -10,7 +10,7 @@ import { useSettings } from '../hooks/useSettings'
 import { useCart } from '../hooks/useCart'
 import { SAMPLE_PORTFOLIO, SAMPLE_STICKERS } from '../lib/samples'
 
-// Página inicial: hero (Soka) → mosaico (Latexx) → quem sou eu → sticker em destaque → como agendar → feedbacks
+// Página inicial: hero (Soka) → quem sou eu → mosaico (Latexx) → sticker em destaque → como agendar → feedbacks
 export default function Home() {
   const settings = useSettings()
   const cart = useCart()
@@ -25,8 +25,8 @@ export default function Home() {
   return (
     <main>
       <Hero settings={settings} />
-      <PortfolioMosaic items={items} agendaAberta={settings.agenda_aberta} />
       <AboutSection settings={settings} />
+      <PortfolioMosaic items={items} agendaAberta={settings.agenda_aberta} />
       <StickerSpotlight stickers={spot} onAdd={(s) => cart.add(s)} />
       <HowToBook />
       <Testimonials />
