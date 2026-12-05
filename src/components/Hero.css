@@ -1,7 +1,9 @@
-.hero { isolation: isolate; position: relative; min-height: min(92vh, 860px); overflow: hidden; display: grid; align-items: center; padding: 48px 0 140px; }
-/* sombra escura à esquerda para o texto ler bem em cima do mármore */
+.hero { isolation: isolate; position: relative; min-height: min(92vh, 860px); overflow-x: clip; overflow-y: visible; display: grid; align-items: center; padding: 48px 0 140px; }
 /* véu claro à esquerda para o texto ler bem sobre o mármore */
-.hero::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(242,240,235,.88) 0%, rgba(242,240,235,.5) 40%, rgba(242,240,235,0) 65%); }
+.hero::before { content: ''; position: absolute; inset: 0 0 -120px; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(242,240,235,.88) 0%, rgba(242,240,235,.5) 40%, rgba(242,240,235,0) 65%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
 .hero-in { z-index: 2; position: relative; display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: center; }
 .hero-vert { position: absolute; left: -6px; top: 0; margin: 0; writing-mode: vertical-rl; font: 800 .8rem/1 var(--font-heading); letter-spacing: .6em; color: var(--fg); }
 .hero-copy { padding-left: 40px; max-width: 420px; position: relative; z-index: 2; }
