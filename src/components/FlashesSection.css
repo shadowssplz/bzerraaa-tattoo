@@ -10,4 +10,4 @@
 .fls-body h3 { margin: 0; font: 800 .98rem/1.2 var(--font-heading); text-transform: uppercase; }
 .fls-price { margin: 0; color: var(--fg-muted); font-size: .9rem; }
 .fls-cta { margin-top: 6px; padding: .6em 1em; }
-.fls-tag { margin-top: 6px; justify-self: start; background: #0B0B0D; color: #F2F0EB; padding: 5px 12px; border-radius: 999px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.fls-tag { margin-top: 6px; justify-self: start; background: var(--fg); color: var(--bg); padding: 5px 12px; border-radius: 999px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }

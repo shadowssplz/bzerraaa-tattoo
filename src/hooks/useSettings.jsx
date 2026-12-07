@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect } from 'react'
-import { getSettings, publicUrl } from '../lib/api'
+import { createContext, useContext } from 'react'
+import { getSettings } from '../lib/api'
 import { useAsync } from './useAsync'
 
 // Valores usados enquanto o banco não responde (ou se ele falhar)
@@ -33,12 +33,6 @@ const Ctx = createContext(null)
 /** Carrega os ajustes uma vez para o site inteiro */
 export function SettingsProvider({ children }) {
   const { data, reload } = useAsync(getSettings)
-  // fundo do site (Ajustes → Imagens do site); vazio = suminagashi padrão
-  useEffect(() => {
-    const url = data?.fundo_imagem ? publicUrl(data.fundo_imagem) : ''
-    if (url) document.documentElement.style.setProperty('--marble-url', `url("${url}")`)
-    else document.documentElement.style.removeProperty('--marble-url')
-  }, [data?.fundo_imagem])
   return <Ctx.Provider value={{ settings: { ...DEFAULT_SETTINGS, ...(data || {}) }, reload }}>{children}</Ctx.Provider>
 }
 

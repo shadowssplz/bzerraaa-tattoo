@@ -96,3 +96,4 @@
 .faq-adm-item.is-hidden { opacity: .5; }
 .faq-adm-item p { margin: 4px 0 0; }
 @media (max-width: 860px) { .le-fields, .imgf, .faq-adm-item { grid-template-columns: 1fr; } .adm-settings-page .adm-head { top: 0; } }
+.adm-hint { display:block; color: var(--fg-muted); font-size: .8rem; margin-top: -2px; }

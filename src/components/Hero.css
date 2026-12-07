@@ -1,7 +1,7 @@
 .hero { isolation: isolate; position: relative; min-height: min(92vh, 860px); overflow-x: clip; overflow-y: visible; display: grid; align-items: center; padding: 48px 0 140px; }
-/* véu claro à esquerda para o texto ler bem sobre o mármore */
+/* sombra à esquerda para o texto ler bem */
 .hero::before { content: ''; position: absolute; inset: 0 0 -120px; z-index: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(242,240,235,.88) 0%, rgba(242,240,235,.5) 40%, rgba(242,240,235,0) 65%);
+  background: linear-gradient(90deg, rgba(12,12,11,.85) 0%, rgba(12,12,11,.4) 40%, rgba(12,12,11,0) 65%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
 .hero-in { z-index: 2; position: relative; display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: center; }

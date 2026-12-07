@@ -13,11 +13,12 @@ const SECOES = [
 ]
 
 // Campo de texto simples ligado a uma chave dos ajustes
-function Campo({ s, setS, k, label, textarea, rows = 4, placeholder }) {
+function Campo({ s, setS, k, label, hint, textarea, rows = 4, placeholder }) {
   const id = `st-${k}`
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
+      {hint && <small className="adm-hint">{hint}</small>}
       {textarea
         ? <textarea id={id} rows={rows} value={s[k] || ''} placeholder={placeholder} onChange={(e) => setS({ ...s, [k]: e.target.value })} />
         : <input id={id} value={s[k] || ''} placeholder={placeholder} onChange={(e) => setS({ ...s, [k]: e.target.value })} />}
@@ -79,14 +80,13 @@ export default function SettingsAdmin() {
       {Sec({ id: 'imagens', title: 'Imagens do site', hint: 'Troque as artes principais. "Usar a padrão" volta para a arte original.', children: (
         <div className="imgf-grid">
           <ImageField label="Arte do topo" hint="Aparece ao lado do sol vermelho. PNG com fundo transparente fica melhor." value={s.hero_imagem} defaultSrc="/art/crisantemo-hero.png" folder="site" onChange={(v) => setS({ ...s, hero_imagem: v })} />
-          <ImageField label="Fundo do site" hint="Fica bem clarinho atrás de todas as páginas." value={s.fundo_imagem} defaultSrc="/art/suminagashi.webp" folder="site" maxPx={2000} onChange={(v) => setS({ ...s, fundo_imagem: v })} />
-          <ImageField label="Foto do Quem sou eu" hint="Aparece redonda, sobre o sol." value={s.sobre_foto} defaultSrc="/art/flash-crisantemo.webp" folder="sobre" maxPx={1200} round onChange={(v) => setS({ ...s, sobre_foto: v })} />
+          <ImageField label="Foto do Quem sou eu" hint="Aparece na vertical, ao lado do texto." value={s.sobre_foto} defaultSrc="/art/flash-crisantemo.webp" folder="sobre" maxPx={1200} round onChange={(v) => setS({ ...s, sobre_foto: v })} />
         </div>
       ) })}
 
       {Sec({ id: 'sobre', title: 'Quem sou eu', children: (<>
         <Campo s={s} setS={setS} k="sobre_titulo" label="Título" />
-        <Campo s={s} setS={setS} k="sobre_texto" label="Texto de apresentação" textarea rows={5} />
+        <Campo s={s} setS={setS} k="sobre_texto" label="Texto de apresentação" hint="O primeiro parágrafo vira a frase grande. Deixe uma linha em branco antes do resto." textarea rows={6} />
         <div className="field"><label htmlFor="st-estilos">Etiquetas (separe por vírgula)</label>
           <input id="st-estilos" value={Array.isArray(s.estilos) ? s.estilos.join(', ') : (s.estilos || '')} onChange={(e) => setS({ ...s, estilos: e.target.value })} /></div>
         <div className="adm-settings">

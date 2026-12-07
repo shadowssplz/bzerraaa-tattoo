@@ -1,7 +1,7 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: light; overflow-x: clip; }
+html { color-scheme: dark; overflow-x: clip; }
 body { overflow-x: clip; }
 .on-dark { color-scheme: dark; }
 body {
@@ -9,12 +9,6 @@ body {
   background: var(--bg); color: var(--fg);
   font: 400 16px/1.55 var(--font-body);
   -webkit-font-smoothing: antialiased;
-}
-/* Fundo suminagashi da página inteira: 70% de transparência = 30% visível, fixo */
-body::before {
-  content: ''; position: fixed; inset: 0; z-index: -1;
-  background: var(--marble-url, url('/art/suminagashi.webp')) center / cover no-repeat;
-  opacity: var(--marble-opacity);
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
@@ -53,11 +47,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
   padding: 12px 14px; width: 100%; color: var(--fg);
 }
 .field textarea { min-height: 110px; resize: vertical; }
-.error { color: #c8231b; font-size: .9rem; }
+.error { color: #ff6b63; font-size: .9rem; }
 .on-dark .error { color: #ff6b63; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(11,11,13,.08); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; backdrop-filter: blur(8px); box-shadow: none; }
 main { min-height: 70vh; }
 
-/* Painel de vidro claro atrás de textos que ficam sobre o mármore */
-.glass { background: var(--surface); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: 0 10px 30px rgba(11,11,13,.08); }
+/* Painel discreto atrás de blocos de texto */
+.glass { background: var(--surface); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: none; }
 .glass > :last-child { margin-bottom: 0; }

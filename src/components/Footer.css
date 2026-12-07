@@ -1,7 +1,7 @@
-/* Rodapé estilo Latexx: fundo de mármore bem escurecido + linha azul no fim */
+/* Rodapé estilo Latexx: preto com linha azul no fim */
 .ftr {
   position: relative; margin-top: 96px; overflow: hidden;
-  background: linear-gradient(rgba(11,11,13,.9), rgba(11,11,13,.62)), url('/art/suminagashi.webp') center / cover, var(--c-ink);
+  background: #080807; border-top: 1px solid var(--line);
   border-bottom: 4px solid var(--c-blue);
   font-size: .86rem;
 }
