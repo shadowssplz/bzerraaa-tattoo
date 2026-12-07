@@ -17,6 +17,7 @@ export default function Header({ instagram = 'bzrraa_' }) {
         </button>
         <nav id="menu" className={`hdr-nav ${open ? 'is-open' : ''}`}>
           <NavLink to="/portfolio" onClick={close}>Portfólio</NavLink>
+          <a href="/#flashes" onClick={close}>Flashes</a>
           <NavLink to="/stickers" onClick={close}>Stickers</NavLink>
           <NavLink to="/agendar" onClick={close}>Agendar</NavLink>
           <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noreferrer">Instagram</a>

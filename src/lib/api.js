@@ -122,3 +122,14 @@ export async function createDepoimento({ nome, instagram, texto, nota }) {
   const id = ok(await supabase.rpc('create_depoimento', { p: { nome, instagram, texto, nota } }))
   return { id }
 }
+
+// ---------- Flashes e perguntas frequentes ----------
+/** Flashes que ainda não foram tatuados (disponíveis e reservados), na ordem do painel */
+export async function listFlashes() {
+  return ok(await supabase.from('flashes').select('*').neq('status', 'tatuado').order('ordem').order('created_at', { ascending: false }))
+}
+
+/** Perguntas frequentes publicadas */
+export async function listFaqs() {
+  return ok(await supabase.from('faqs').select('id,pergunta,resposta').eq('publicado', true).order('ordem'))
+}

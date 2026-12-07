@@ -4,13 +4,18 @@ import StickerSpotlight from '../components/StickerSpotlight'
 import HowToBook from '../components/HowToBook'
 import AboutSection from '../components/AboutSection'
 import Testimonials from '../components/Testimonials'
+import Highlights from '../components/Highlights'
+import StylesGrid from '../components/StylesGrid'
+import FlashesSection from '../components/FlashesSection'
+import Faq from '../components/Faq'
+import Aftercare from '../components/Aftercare'
 import { listPortfolio, listStickers } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import { useSettings } from '../hooks/useSettings'
 import { useCart } from '../hooks/useCart'
 import { SAMPLE_PORTFOLIO, SAMPLE_STICKERS } from '../lib/samples'
 
-// Página inicial: hero (Soka) → quem sou eu → mosaico (Latexx) → sticker em destaque → como agendar → feedbacks
+// Página inicial: hero → quem sou eu → destaques → trabalhos → estilos → flashes → stickers → como agendar (5 passos) → dúvidas → cuidados → feedbacks
 export default function Home() {
   const settings = useSettings()
   const cart = useCart()
@@ -26,9 +31,14 @@ export default function Home() {
     <main>
       <Hero settings={settings} />
       <AboutSection settings={settings} />
+      <Highlights items={settings.destaques} />
       <PortfolioMosaic items={items} agendaAberta={settings.agenda_aberta} />
+      <StylesGrid items={settings.estilos_info} portfolio={fotos.data || []} />
+      <FlashesSection settings={settings} />
       <StickerSpotlight stickers={spot} onAdd={(s) => cart.add(s)} />
-      <HowToBook />
+      <HowToBook sinal={settings.sinal_texto} />
+      <Faq />
+      <Aftercare items={settings.cuidados} alerta={settings.cuidados_alerta} />
       <Testimonials />
     </main>
   )

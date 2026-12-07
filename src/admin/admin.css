@@ -61,3 +61,38 @@
   .adm-main { padding: 20px 16px 50px; }
   .adm-form-grid, .adm-settings { grid-template-columns: 1fr; }
 }
+
+/* ===== Ajustes por seções (estilo da barbearia) ===== */
+.adm-settings-page { display: grid; gap: 16px; }
+.adm-settings-page .adm-head { position: sticky; top: 68px; z-index: 5; background: rgba(11,11,13,.95); padding: 10px 0; margin: 0; }
+.adm-index { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-index a { text-decoration: none; font-size: .82rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+.adm-index a:hover { border-color: var(--c-blue); color: var(--c-blue); }
+.adm-sec { scroll-margin-top: 140px; display: grid; gap: 10px; }
+.adm-sec .adm-sub { margin-top: 0; }
+.adm-saved { font-weight: 600; }
+.adm-save-bottom { justify-self: start; }
+/* editor de lista */
+.le { display: grid; gap: 10px; }
+.le-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.le-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.le-fields .field { margin-bottom: 6px; }
+.le-wide { grid-column: span 1; }
+.le-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.le-actions button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+.le .btn { justify-self: start; }
+/* campo de imagem */
+.imgf-grid { display: grid; gap: 14px; }
+.imgf { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; }
+.imgf-pic { width: 140px; aspect-ratio: 1; border: 1.5px dashed rgba(58,91,255,.7); border-radius: 12px; display: grid; place-items: center; overflow: hidden; cursor: pointer; background: #141418; }
+.imgf-pic.is-round { border-radius: 50%; }
+.imgf-pic img { width: 100%; height: 100%; object-fit: contain; }
+.imgf-pic.is-round img { object-fit: cover; }
+.imgf-info { display: grid; gap: 6px; }
+.imgf-btn { cursor: pointer; padding: .5em 1em; }
+/* perguntas frequentes no painel */
+.faq-adm { display: grid; gap: 8px; margin-bottom: 10px; }
+.faq-adm-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.faq-adm-item.is-hidden { opacity: .5; }
+.faq-adm-item p { margin: 4px 0 0; }
+@media (max-width: 860px) { .le-fields, .imgf, .faq-adm-item { grid-template-columns: 1fr; } .adm-settings-page .adm-head { top: 0; } }

@@ -20,3 +20,6 @@
 @media (max-width: 860px) { .agd { grid-template-columns: 1fr; gap: 20px; padding-top: 36px; } .agd-grid { grid-template-columns: 1fr; } }
 .agd-pick { justify-self: start; cursor: pointer; }
 .agd-pick.is-off { opacity: .5; pointer-events: none; }
+.agd-flash { display: flex; gap: 14px; align-items: center; margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+.agd-flash img { width: 72px; height: 72px; object-fit: contain; }
+.agd-flash p { margin: 0; display: grid; gap: 2px; color: var(--fg); }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { createBooking, setBookingChannel } from '../lib/api'
+import { useSearchParams } from 'react-router'
+import { createBooking, setBookingChannel, listFlashes, publicUrl } from '../lib/api'
 import { resizeImage } from '../lib/image'
 import { onlyDigitsPhone, normalizeInstagram } from '../lib/normalize'
 import { useSettings } from '../hooks/useSettings'
@@ -24,7 +25,22 @@ function validate(f) {
 // Formulário de pedido de tattoo/orçamento
 export default function Agendar() {
   const settings = useSettings()
-  const [f, setF] = useState(EMPTY)
+  const [params] = useSearchParams()
+  const flashId = Number(params.get('flash')) || null
+  const estilo = params.get('estilo') || ''
+  // vindo de um estilo (cartões da home), a ideia já começa com ele
+  const [f, setF] = useState(() => (estilo ? { ...EMPTY, ideia: `Estilo ${estilo}: ` } : EMPTY))
+  const [flash, setFlash] = useState(null)
+  // vindo de um flash ("Quero esse"), mostra o desenho escolhido e preenche a ideia
+  useEffect(() => {
+    if (!flashId) return
+    listFlashes().then((list) => {
+      const fl = (list || []).find((x) => x.id === flashId)
+      if (!fl) return
+      setFlash(fl)
+      setF((v) => (v.ideia ? v : { ...v, ideia: `Quero o flash "${fl.nome}".` }))
+    }).catch(() => {})
+  }, [flashId])
   const [hp, setHp] = useState('')                 // honeypot: só robô preenche
   const [fotos, setFotos] = useState([])           // [{ blob, url, name }]
   const [avisos, setAvisos] = useState([])
@@ -67,10 +83,10 @@ export default function Agendar() {
     if (hp) return setDone({ id: 0, ...f })
     setBusy(true)
     try {
-      const data = { ...f, nome: f.nome.trim(), ideia: f.ideia.trim(), whatsapp: onlyDigitsPhone(f.whatsapp), instagram: normalizeInstagram(f.instagram), tamanho_cm: Number(f.tamanho_cm) }
+      const data = { ...f, nome: f.nome.trim(), ideia: f.ideia.trim(), whatsapp: onlyDigitsPhone(f.whatsapp), instagram: normalizeInstagram(f.instagram), tamanho_cm: Number(f.tamanho_cm), ...(flash ? { flash_id: flash.id } : {}) }
       const files = fotos.map((p, i) => new File([p.blob], `ref-${i + 1}.${p.blob.type === 'image/webp' ? 'webp' : 'jpg'}`, { type: p.blob.type }))
       const { id } = await createBooking(data, files)
-      setDone({ id, ...data })
+      setDone({ id, ...data, flash_nome: flash?.nome })
       window.scrollTo?.({ top: 0 })
     } catch (ex) {
       setFail('Não deu para enviar agora. Confere a internet e tenta de novo. ' + (ex?.message || ''))
@@ -93,6 +109,12 @@ export default function Agendar() {
         <p className="eyebrow">Agendamento</p>
         <h1 className="section-title">Bora tatuar?</h1>
         <p>Manda tua ideia aqui. Depois tu escolhe se quer continuar no <strong>WhatsApp</strong> ou no <strong>Direct</strong> pra eu fazer o orçamento e marcar a data.</p>
+        {flash && (
+          <div className="agd-flash">
+            <img src={publicUrl(flash.image_path)} alt="" />
+            <p><span className="eyebrow">Flash escolhido</span><strong>{flash.nome}</strong></p>
+          </div>
+        )}
         {!settings.agenda_aberta && <p className="agd-wait">A agenda está cheia no momento — teu pedido entra na lista de espera.</p>}
       </div>
 

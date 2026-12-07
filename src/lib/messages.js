@@ -9,6 +9,7 @@ export function bookingMessage(r) {
   return [
     `Oi Lucas! Fiz o pedido de tattoo #${r.id} pelo site.`,
     `Nome: ${r.nome}`,
+    r.flash_nome ? `Flash: ${r.flash_nome}` : null,
     `Ideia: ${r.ideia}`,
     `Local: ${r.local_corpo}`,
     `Tamanho: ${r.tamanho_cm} cm`,

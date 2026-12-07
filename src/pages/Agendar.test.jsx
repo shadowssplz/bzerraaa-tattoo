@@ -5,10 +5,10 @@ import * as api from '../lib/api'
 import * as image from '../lib/image'
 import Agendar from './Agendar'
 
-vi.mock('../lib/api', () => ({ getSettings: vi.fn(), createBooking: vi.fn(), setBookingChannel: vi.fn() }))
+vi.mock('../lib/api', () => ({ getSettings: vi.fn(), createBooking: vi.fn(), setBookingChannel: vi.fn(), listFlashes: vi.fn().mockResolvedValue([{ id: 7, nome: 'Ramen', image_path: '/r.webp', status: 'disponivel' }]), publicUrl: (p) => p }))
 vi.mock('../lib/image', () => ({ resizeImage: vi.fn() }))
 
-const renderPage = () => render(<MemoryRouter><Agendar /></MemoryRouter>)
+const renderPage = (url = '/agendar') => render(<MemoryRouter initialEntries={[url]}><Agendar /></MemoryRouter>)
 const file = (name) => new File(['x'], name, { type: 'image/jpeg' })
 function fill(overrides = {}) {
   const v = { 'Seu nome': 'Ana', 'WhatsApp': '(85) 99999-0000', 'Instagram (opcional)': '@ana', 'Sua ideia': 'Crisântemo com olho', 'Local do corpo': 'Antebraço', 'Tamanho aproximado (cm)': '15', ...overrides }
@@ -82,5 +82,19 @@ describe('Agendar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Enviar pedido' }))
     await waitFor(() => expect(api.createBooking).toHaveBeenCalled())
     expect(api.createBooking.mock.calls[0][1]).toHaveLength(1)
+  })
+
+  it('vindo de um flash mostra o flash escolhido e envia o flash_id', async () => {
+    renderPage('/agendar?flash=7')
+    expect((await screen.findByText(/Flash escolhido/)).closest('.agd-flash')).toHaveTextContent('Ramen')
+    expect(screen.getByLabelText('Sua ideia').value).toContain('Ramen')
+    fill({ 'Sua ideia': 'Quero o flash Ramen no braço' })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar pedido' }))
+    await waitFor(() => expect(api.createBooking).toHaveBeenCalledWith(expect.objectContaining({ flash_id: 7 }), []))
+  })
+
+  it('vindo de um estilo já começa a ideia com o estilo', () => {
+    renderPage('/agendar?estilo=Anime')
+    expect(screen.getByLabelText('Sua ideia').value).toContain('Anime')
   })
 })

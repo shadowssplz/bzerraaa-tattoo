@@ -8,12 +8,14 @@ import PortfolioAdmin from '../admin/PortfolioAdmin'
 import StickersAdmin from '../admin/StickersAdmin'
 import SettingsAdmin from '../admin/SettingsAdmin'
 import FeedbacksAdmin from '../admin/FeedbacksAdmin'
+import FlashesAdmin from '../admin/FlashesAdmin'
 import '../admin/admin.css'
 
 const TABS = [
   ['agendamentos', 'Agendamentos', Bookings],
   ['pedidos', 'Pedidos', Orders],
   ['portfolio', 'Portfólio', PortfolioAdmin],
+  ['flashes', 'Flashes', FlashesAdmin],
   ['stickers', 'Stickers', StickersAdmin],
   ['feedbacks', 'Feedbacks', FeedbacksAdmin],
   ['ajustes', 'Ajustes', SettingsAdmin],

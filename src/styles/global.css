@@ -13,7 +13,7 @@ body {
 /* Fundo suminagashi da página inteira: 70% de transparência = 30% visível, fixo */
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1;
-  background: url('/art/suminagashi.webp') center / cover no-repeat;
+  background: var(--marble-url, url('/art/suminagashi.webp')) center / cover no-repeat;
   opacity: var(--marble-opacity);
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

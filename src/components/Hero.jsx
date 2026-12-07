@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { publicUrl } from '../lib/api'
 import './Hero.css'
 
 // Hero no estilo do Soka: sol vermelho atrás do nome e o crisântemo deitado embaixo
@@ -26,7 +27,7 @@ export default function Hero({ settings }) {
         </div>
       </div>
       {/* crisântemo do flash do Lucas, deitado e virado para a esquerda */}
-      <img className="hero-flower" src="/art/crisantemo-hero.png" alt="" aria-hidden="true" />
+      <img className="hero-flower" src={settings.hero_imagem ? publicUrl(settings.hero_imagem) : '/art/crisantemo-hero.png'} alt="" aria-hidden="true" />
     </section>
   )
 }

@@ -9,6 +9,7 @@ vi.mock('../lib/api', () => ({
   getMyRole: vi.fn(), onAuthChange: vi.fn(() => () => {}), signIn: vi.fn(), signOut: vi.fn(),
   adminList: vi.fn(), adminUpsert: vi.fn(), adminDelete: vi.fn(), uploadMedia: vi.fn(), deleteMedia: vi.fn(),
   signedRefUrl: vi.fn(), getSettings: vi.fn(), updateSettings: vi.fn(), publicUrl: (p) => p,
+  listFlashes: vi.fn().mockResolvedValue([]),
 }))
 vi.mock('../lib/image', () => ({ resizeImage: vi.fn() }))
 
@@ -59,6 +60,43 @@ describe('Admin', () => {
     fireEvent.click(await screen.findByRole('tab', { name: /Feedbacks/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Aprovar' }))
     await waitFor(() => expect(api.adminUpsert).toHaveBeenCalledWith('depoimentos', { id: 9, publicado: true }))
+  })
+
+  it('marca um flash como reservado na aba Flashes', async () => {
+    api.getMyRole.mockResolvedValue('admin')
+    api.adminList.mockImplementation(async (t) => (t === 'flashes' ? [{ id: 4, nome: 'Ramen', image_path: '/r.webp', preco: null, tamanho: '', status: 'disponivel', ordem: 0 }] : []))
+    renderAdmin()
+    fireEvent.click(await screen.findByRole('tab', { name: /Flashes/ }))
+    const card = (await screen.findByText('Ramen')).closest('article')
+    fireEvent.change(within(card).getByLabelText('Situação'), { target: { value: 'reservado' } })
+    await waitFor(() => expect(api.adminUpsert).toHaveBeenCalledWith('flashes', { id: 4, status: 'reservado' }))
+  })
+
+  it('Ajustes: adiciona um destaque e salva', async () => {
+    api.getMyRole.mockResolvedValue('admin')
+    api.getSettings.mockResolvedValue({ id: 1, instagram: 'bzrraa_', whatsapp: '', destaques: [{ valor: 'Blackwork', legenda: 'anime e geek' }], estilos_info: [], cuidados: [], estilos: [] })
+    api.updateSettings.mockImplementation(async (p) => ({ id: 1, ...p }))
+    renderAdmin()
+    fireEvent.click(await screen.findByRole('tab', { name: /Ajustes/ }))
+    fireEvent.click(await screen.findByRole('button', { name: '＋ Adicionar destaque' }))
+    const inputs = screen.getAllByLabelText('Destaque — valor')
+    fireEvent.change(inputs[1], { target: { value: 'R$ 150' } })
+    fireEvent.click(screen.getAllByRole('button', { name: 'Salvar ajustes' })[0])
+    await waitFor(() => expect(api.updateSettings).toHaveBeenCalledWith(expect.objectContaining({
+      destaques: [{ valor: 'Blackwork', legenda: 'anime e geek' }, { valor: 'R$ 150', legenda: '' }],
+    })))
+  })
+
+  it('Ajustes: cadastra uma pergunta frequente', async () => {
+    api.getMyRole.mockResolvedValue('admin')
+    api.getSettings.mockResolvedValue({ id: 1, instagram: 'bzrraa_', destaques: [], estilos_info: [], cuidados: [], estilos: [] })
+    renderAdmin()
+    fireEvent.click(await screen.findByRole('tab', { name: /Ajustes/ }))
+    fireEvent.click(await screen.findByRole('button', { name: '＋ Nova pergunta' }))
+    fireEvent.change(screen.getByLabelText('Pergunta'), { target: { value: 'Faz cover-up?' } })
+    fireEvent.change(screen.getByLabelText('Resposta'), { target: { value: 'Me manda uma foto que eu avalio.' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar pergunta' }))
+    await waitFor(() => expect(api.adminUpsert).toHaveBeenCalledWith('faqs', expect.objectContaining({ pergunta: 'Faz cover-up?', resposta: 'Me manda uma foto que eu avalio.' })))
   })
 
   it('sobe uma foto no portfólio: reduz e envia para a pasta portfolio', async () => {

@@ -10,6 +10,8 @@ vi.mock('../lib/api', () => ({
   listStickers: vi.fn(),
   publicUrl: (p) => (p.startsWith('/') ? p : `https://cdn/${p}`),
   listDepoimentos: vi.fn().mockResolvedValue([]),
+  listFlashes: vi.fn().mockResolvedValue([]),
+  listFaqs: vi.fn().mockResolvedValue([]),
   createDepoimento: vi.fn(),
 }))
 
