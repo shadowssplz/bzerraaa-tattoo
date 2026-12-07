@@ -58,7 +58,18 @@ Em **Workers & Pages → Create application**, conecte o GitHub e escolha este r
 | Deploy command | `npx wrangler deploy` |
 | Variáveis de build | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `NODE_VERSION=22` |
 
-O `wrangler.jsonc` já publica a pasta `dist` como SPA. Depois de publicar, coloque o endereço em
+O `wrangler.jsonc` já publica a pasta `dist` como SPA.
+
+**Publicar pelo próprio computador** (sempre pega a versão nova do GitHub e gera o site antes):
+
+```bash
+git pull
+npm install
+npm run deploy   # = vite build && wrangler deploy
+```
+
+> Atenção: `npx wrangler deploy` sozinho **não** gera o site — ele publica a pasta `dist` do jeito que estiver,
+> mesmo se for antiga. E "Reverter/Deploy" de uma versão antiga no painel da Cloudflare republica aquela versão. Depois de publicar, coloque o endereço em
 **Supabase → Authentication → URL Configuration → Site URL**.
 
 ## Trocar a fonte do nome
